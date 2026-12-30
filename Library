@@ -1,0 +1,363 @@
+-- Instances: 23 | Scripts: 0 | Modules: 0 | Tags: 0
+-- Converted with GUI 2 LUA by @uniquadev. Added: dragging + ProggyClean.
+
+-- Font: ProggyClean is not built into Roblox. If your environment supports
+-- writefile/getcustomasset and ProggyClean.ttf is in its workspace folder,
+-- it gets loaded. Otherwise the built-in monospace Code font is used.
+local FONT = Font.fromEnum(Enum.Font.Code);
+if getcustomasset and writefile and isfile and isfile("ProggyClean.ttf") then
+	local ok, result = pcall(function()
+		writefile("ProggyClean.json", game:GetService("HttpService"):JSONEncode({
+			name = "ProggyClean",
+			faces = {{name = "Regular", weight = 400, style = "normal", assetId = getcustomasset("ProggyClean.ttf")}}
+		}));
+		return Font.new(getcustomasset("ProggyClean.json"));
+	end);
+	if ok then FONT = result else warn("ProggyClean failed to load: " .. tostring(result)) end
+end
+
+local Library = {};
+
+function Library.new()
+local G2L = {};
+
+-- StarterGui.ScreenGui
+G2L["1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+
+-- StarterGui.ScreenGui.Command_Frame
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"]["BackgroundColor3"] = Color3.fromRGB(39, 41, 48);
+G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["BorderSizePixel"] = 0;
+G2L["2"]["Name"] = [[Command_Frame]];
+G2L["2"]["Position"] = UDim2.new(0.13823, 0, 0.26835, 0);
+G2L["2"]["Size"] = UDim2.new(0, 288, 0, 218);
+
+
+-- StarterGui.ScreenGui.Command_Frame.UIStroke
+G2L["3"] = Instance.new("UIStroke", G2L["2"]);
+G2L["3"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["3"]["BorderOffset"] = UDim.new(0, 1);
+G2L["3"]["Color"] = Color3.fromRGB(9, 9, 10);
+G2L["3"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.UIStroke
+G2L["4"] = Instance.new("UIStroke", G2L["2"]);
+G2L["4"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["4"]["Color"] = Color3.fromRGB(44, 48, 59);
+G2L["4"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.UIGradient
+G2L["5"] = Instance.new("UIGradient", G2L["2"]);
+G2L["5"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(184, 184, 186))};
+G2L["5"]["Rotation"] = 90;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame
+G2L["6"] = Instance.new("Frame", G2L["2"]);
+G2L["6"]["BackgroundColor3"] = Color3.fromRGB(39, 41, 48);
+G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["BorderSizePixel"] = 0;
+G2L["6"]["Name"] = [[CommandBar_Frame]];
+G2L["6"]["Position"] = UDim2.new(0, 0, 1.03211, 0);
+G2L["6"]["Size"] = UDim2.new(0, 288, 0, 28);
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.UIStroke
+G2L["7"] = Instance.new("UIStroke", G2L["6"]);
+G2L["7"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["7"]["BorderOffset"] = UDim.new(0, 1);
+G2L["7"]["Color"] = Color3.fromRGB(9, 9, 10);
+G2L["7"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.UIStroke
+G2L["8"] = Instance.new("UIStroke", G2L["6"]);
+G2L["8"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["8"]["Color"] = Color3.fromRGB(44, 48, 59);
+G2L["8"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.UIGradient
+G2L["9"] = Instance.new("UIGradient", G2L["6"]);
+G2L["9"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(184, 184, 186))};
+G2L["9"]["Rotation"] = 90;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.UIListLayout
+G2L["a"] = Instance.new("UIListLayout", G2L["6"]);
+G2L["a"]["FillDirection"] = Enum.FillDirection.Horizontal;
+G2L["a"]["Padding"] = UDim.new(0, 7);
+G2L["a"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+G2L["a"]["VerticalFlex"] = Enum.UIFlexAlignment.Fill;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.Terminal_Label
+G2L["b"] = Instance.new("TextLabel", G2L["6"]);
+G2L["b"]["AutomaticSize"] = Enum.AutomaticSize.XY;
+G2L["b"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["b"]["BackgroundTransparency"] = 1;
+G2L["b"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["b"]["BorderSizePixel"] = 0;
+G2L["b"]["FontFace"] = FONT;
+G2L["b"]["Name"] = [[Terminal_Label]];
+G2L["b"]["Size"] = UDim2.new(0, -7, 0, 14);
+G2L["b"]["Text"] = [[>_]];
+G2L["b"]["TextColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["b"]["TextSize"] = 9;
+G2L["b"]["TextStrokeTransparency"] = 0;
+G2L["b"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.UIPadding
+G2L["c"] = Instance.new("UIPadding", G2L["6"]);
+G2L["c"]["PaddingBottom"] = UDim.new(0, 7);
+G2L["c"]["PaddingLeft"] = UDim.new(0, 7);
+G2L["c"]["PaddingRight"] = UDim.new(0, 7);
+G2L["c"]["PaddingTop"] = UDim.new(0, 7);
+
+
+-- StarterGui.ScreenGui.Command_Frame.CommandBar_Frame.CommandInput_Label
+G2L["d"] = Instance.new("TextBox", G2L["6"]);
+G2L["d"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["d"]["BackgroundTransparency"] = 1;
+G2L["d"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["d"]["BorderSizePixel"] = 0;
+G2L["d"]["FontFace"] = FONT;
+G2L["d"]["Name"] = [[CommandInput_Label]];
+G2L["d"]["Size"] = UDim2.new(0, 200, 0, 50);
+G2L["d"]["Text"] = "";
+G2L["d"]["PlaceholderText"] = [[Command Here...]];
+G2L["d"]["PlaceholderColor3"] = Color3.fromRGB(158, 159, 159);
+G2L["d"]["ClearTextOnFocus"] = false;
+G2L["d"]["TextColor3"] = Color3.fromRGB(158, 159, 159);
+G2L["d"]["TextSize"] = 9;
+G2L["d"]["TextStrokeTransparency"] = 0;
+G2L["d"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame
+G2L["e"] = Instance.new("Frame", G2L["2"]);
+G2L["e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["e"]["BackgroundTransparency"] = 1;
+G2L["e"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["e"]["BorderSizePixel"] = 0;
+G2L["e"]["Name"] = [[InnerCommand_Frame]];
+G2L["e"]["Size"] = UDim2.new(0, 288, 0, 218);
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.UIListLayout
+G2L["f"] = Instance.new("UIListLayout", G2L["e"]);
+G2L["f"]["HorizontalFlex"] = Enum.UIFlexAlignment.Fill;
+G2L["f"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+G2L["f"]["VerticalFlex"] = Enum.UIFlexAlignment.Fill;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.UIPadding
+G2L["10"] = Instance.new("UIPadding", G2L["e"]);
+G2L["10"]["PaddingBottom"] = UDim.new(0, 7);
+G2L["10"]["PaddingLeft"] = UDim.new(0, 7);
+G2L["10"]["PaddingRight"] = UDim.new(0, 7);
+G2L["10"]["PaddingTop"] = UDim.new(0, 7);
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame
+G2L["11"] = Instance.new("ScrollingFrame", G2L["e"]);
+G2L["11"]["Active"] = true;
+G2L["11"]["BackgroundColor3"] = Color3.fromRGB(39, 41, 48);
+G2L["11"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["11"]["BorderSizePixel"] = 0;
+G2L["11"]["Name"] = [[Commands_ScrollingFrame]];
+G2L["11"]["ScrollBarImageColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["11"]["ScrollBarThickness"] = 0;
+G2L["11"]["Size"] = UDim2.new(0, 100, 0, 100);
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.UIStroke
+G2L["12"] = Instance.new("UIStroke", G2L["11"]);
+G2L["12"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["12"]["BorderOffset"] = UDim.new(0, 1);
+G2L["12"]["Color"] = Color3.fromRGB(9, 9, 10);
+G2L["12"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.UIStroke
+G2L["13"] = Instance.new("UIStroke", G2L["11"]);
+G2L["13"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
+G2L["13"]["Color"] = Color3.fromRGB(44, 48, 59);
+G2L["13"]["LineJoinMode"] = Enum.LineJoinMode.Miter;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.UIPadding
+G2L["14"] = Instance.new("UIPadding", G2L["11"]);
+G2L["14"]["PaddingBottom"] = UDim.new(0, 5);
+G2L["14"]["PaddingLeft"] = UDim.new(0, 5);
+G2L["14"]["PaddingRight"] = UDim.new(0, 5);
+G2L["14"]["PaddingTop"] = UDim.new(0, 5);
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.UIListLayout
+G2L["15"] = Instance.new("UIListLayout", G2L["11"]);
+G2L["15"]["HorizontalFlex"] = Enum.UIFlexAlignment.Fill;
+G2L["15"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.UIGradient
+G2L["16"] = Instance.new("UIGradient", G2L["11"]);
+G2L["16"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(184, 184, 186))};
+G2L["16"]["Rotation"] = 90;
+
+
+-- StarterGui.ScreenGui.Command_Frame.InnerCommand_Frame.Commands_ScrollingFrame.CommandLine_Label
+G2L["17"] = Instance.new("TextLabel", G2L["11"]);
+G2L["17"]["AutomaticSize"] = Enum.AutomaticSize.XY;
+G2L["17"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["17"]["BackgroundTransparency"] = 1;
+G2L["17"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["17"]["BorderSizePixel"] = 0;
+G2L["17"]["FontFace"] = FONT;
+G2L["17"]["Name"] = [[CommandLine_Label]];
+G2L["17"]["Size"] = UDim2.new(0, 264, 0, -12);
+G2L["17"]["Text"] = [[Type Command "help" For Commands]];
+G2L["17"]["TextColor3"] = Color3.fromRGB(158, 159, 159);
+G2L["17"]["TextSize"] = 9;
+G2L["17"]["TextStrokeTransparency"] = 0;
+G2L["17"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+
+
+-- Smooth dragging (mouse and touch)
+local UserInputService = game:GetService("UserInputService");
+local RunService = game:GetService("RunService");
+local mainFrame = G2L["2"];
+local inputBox = G2L["d"];
+local SMOOTHNESS = 25; -- lower = floatier, higher = snappier
+local targetPos = mainFrame.Position;
+local dragInput, dragStart, startPos;
+
+local function isOver(gui, point)
+	local p, size = gui.AbsolutePosition, gui.AbsoluteSize;
+	return point.X >= p.X and point.X <= p.X + size.X
+		and point.Y >= p.Y and point.Y <= p.Y + size.Y;
+end
+
+local function beginDrag(input)
+	if dragInput then return end
+	if input.UserInputType ~= Enum.UserInputType.MouseButton1
+		and input.UserInputType ~= Enum.UserInputType.Touch then return end
+	if isOver(inputBox, input.Position) then return end -- clicking to type
+
+	dragInput = input;
+	dragStart, startPos = input.Position, mainFrame.Position;
+	targetPos = startPos;
+end
+
+for _, handle in ipairs({G2L["2"], G2L["11"], G2L["6"]}) do
+	handle.InputBegan:Connect(beginDrag);
+end
+
+UserInputService.InputChanged:Connect(function(input)
+	if not dragInput then return end
+	local isMouse = dragInput.UserInputType == Enum.UserInputType.MouseButton1
+		and input.UserInputType == Enum.UserInputType.MouseMovement;
+
+	if isMouse or input == dragInput then
+		local delta = input.Position - dragStart;
+		targetPos = UDim2.new(
+			startPos.X.Scale, startPos.X.Offset + delta.X,
+			startPos.Y.Scale, startPos.Y.Offset + delta.Y
+		);
+	end
+end);
+
+UserInputService.InputEnded:Connect(function(input)
+	if not dragInput then return end
+	if input == dragInput or (input.UserInputType == Enum.UserInputType.MouseButton1
+		and dragInput.UserInputType == Enum.UserInputType.MouseButton1) then
+		dragInput = nil;
+	end
+end);
+
+local smoothing = RunService.RenderStepped:Connect(function(dt)
+	mainFrame.Position = mainFrame.Position:Lerp(targetPos, 1 - math.exp(-SMOOTHNESS * dt));
+end);
+G2L["1"].Destroying:Connect(function() smoothing:Disconnect() end);
+
+
+-- Library API
+G2L["1"].ResetOnSpawn = false; -- stay open after respawning
+local list = G2L["11"];
+list.CanvasSize = UDim2.new();
+list.AutomaticCanvasSize = Enum.AutomaticSize.Y;
+
+local ui = {Gui = G2L["1"], ToggleKey = Enum.KeyCode.RightShift};
+local commands, order, lineCount = {}, {}, 0;
+
+function ui:Print(...)
+	local line = G2L["17"]:Clone();
+	lineCount += 1;
+	line.LayoutOrder = lineCount;
+	line.AutomaticSize = Enum.AutomaticSize.Y;
+	line.Size = UDim2.new(0, 264, 0, 0);
+	line.TextWrapped = true;
+	line.Text = table.concat({...}, " ");
+	line.Parent = list;
+	task.defer(function() list.CanvasPosition = Vector2.new(0, 1e6) end);
+end
+
+-- usage: "name <arg1> <arg2>" (the first word is the command name)
+function ui:Command(usage, description, callback)
+	local name = usage:match("^%S+"):lower();
+	if not commands[name] then table.insert(order, name) end
+	commands[name] = {usage = usage, description = description, callback = callback};
+end
+
+function ui:Run(text)
+	local args = string.split((text:match("^%s*(.-)%s*$"):gsub("%s+", " ")), " ");
+	local name = table.remove(args, 1):lower();
+	if name == "" then return end
+
+	self:Print(">", text);
+	local command = commands[name];
+	if not command then
+		return self:Print("Unknown command. Type help");
+	end
+	local ok, err = pcall(command.callback, table.unpack(args));
+	if not ok then
+		warn(err);
+		self:Print("Error. Usage:", command.usage);
+	end
+end
+
+ui:Command("help", "List all commands", function()
+	for _, name in ipairs(order) do
+		ui:Print(commands[name].usage, "-", commands[name].description);
+	end
+end);
+
+ui:Command("clear", "Clear the output", function()
+	for _, child in ipairs(list:GetChildren()) do
+		if child:IsA("TextLabel") and child ~= G2L["17"] then child:Destroy() end
+	end
+end);
+
+inputBox.FocusLost:Connect(function(enterPressed)
+	if not enterPressed then return end
+	local text = inputBox.Text;
+	inputBox.Text = "";
+	ui:Run(text);
+end);
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if not gameProcessed and input.KeyCode == ui.ToggleKey then
+		G2L["1"].Enabled = not G2L["1"].Enabled;
+	end
+end);
+
+return ui;
+end
+
+return Library;
