@@ -1,9 +1,3 @@
--- Instances: 23 | Scripts: 0 | Modules: 0 | Tags: 0
--- Converted with GUI 2 LUA by @uniquadev. Added: dragging + ProggyClean.
-
--- Font: ProggyClean is not built into Roblox. If your environment supports
--- writefile/getcustomasset and ProggyClean.ttf is in its workspace folder,
--- it gets loaded. Otherwise the built-in monospace Code font is used.
 local FONT = Font.fromEnum(Enum.Font.Code);
 if getcustomasset and writefile and isfile and isfile("ProggyClean.ttf") then
 	local ok, result = pcall(function()
